@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sandbox</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  
+</head>
+<body class="bg-white">
+
+  <div class="max-w-7xl mx-auto my-12">
+    
+    <div class="relative">
+      <ul class="list list-none mx-8 flex overflow-x-scroll snap-x snap-mandatory 
+                scrollbar-width-none [&::-webkit-scrollbar]:hidden overflow-y-hidden">
+          <li class="item shrink-0 w-full h-fit snap-start">
+            <div class="mx-4">
+              <img src="https://placehold.co/600x400" class="w-full">
+            </div>
+          </li>
+          <li class="item shrink-0 w-full h-fit snap-start">
+            <div class="mx-4">
+              <img src="https://placehold.co/600x400" class="w-full">
+            </div>
+          </li>
+          <li class="item shrink-0 w-full h-fit snap-start">
+            <div class="mx-4">
+              <img src="https://placehold.co/600x400" class="w-full">
+            </div>
+          </li>
+          <li class="item shrink-0 w-full h-fit snap-start">
+            <div class="mx-4">
+              <img src="https://placehold.co/600x400" class="w-full">
+            </div>
+          </li>
+      </ul>
+      <button onclick="handleClick('previous')" 
+      class="absolute top-1/2 w-8 h-8 rounded-full bg-gray-300 left-0
+      flex items-center justify-center hover:cursor-pointer">
+          <svg class="w-4 h-4 text-gray-700 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 1 1 5l4 4"></path>
+          </svg>
+      </button>
+      <button onclick="handleClick('next')" 
+      class="absolute top-1/2 w-8 h-8 rounded-full bg-gray-300 right-0
+      flex items-center justify-center hover:cursor-pointer">
+          <svg class="w-4 h-4 text-gray-700" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"></path>
+          </svg>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    const list = document.querySelector(".list");
+    const item = document.querySelector(".item");
+    const itemWidth = item.offsetWidth;
+
+    console.log('Item width: ' + itemWidth);
+
+    function handleClick(direction) {
+        if(direction === "next") {
+        list.scrollBy({ left: itemWidth, behavior: "smooth" });
+        } else {
+        list.scrollBy({ left: -itemWidth, behavior: "smooth" });
+        }
+    }
+  </script>
+
+</body>
+</html>
